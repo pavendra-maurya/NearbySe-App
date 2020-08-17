@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "870731145184",
+    "firebase_url": "https://nearbyse-4824c.firebaseio.com",
+    "project_id": "nearbyse-4824c",
+    "storage_bucket": "nearbyse-4824c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:870731145184:android:43aeff464c88dcb5701585",
+        "android_client_info": {
+          "package_name": "com.nearbyse"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "870731145184-ugj08kiaa1rumoeb5sfob5228uinq62v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBra83kthVJ26Qaqm56Q2epFy_MOwQSlrY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "870731145184-ugj08kiaa1rumoeb5sfob5228uinq62v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
