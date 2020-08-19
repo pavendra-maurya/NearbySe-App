@@ -89,10 +89,10 @@ function ShopItemCard(props) {
             Company: {itemData.item_selling_company}
           </Text>
           <Text style={subTitleStyle(colors)}>
-            Cost: {itemData.item_price} Rs
+            Quantity: {itemData.item_sell_perunit+" "+itemData.item_unit}
           </Text>
           <Text style={subTitleStyle(colors)}>
-            Unit: {itemData.item_unit}
+            Cost: {itemData.item_price} Rs
           </Text>
         </View>
         <Image

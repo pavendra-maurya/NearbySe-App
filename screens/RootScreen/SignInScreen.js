@@ -17,6 +17,7 @@ import { useTheme } from "react-native-paper";
 import { AuthContext } from "../../components/context";
 import OTPTextView from "react-native-otp-textinput";
 import { RESET_ALL_LOGIN_FLOW } from "../../redux/actions/actions";
+import Spinner from 'react-native-loading-spinner-overlay';
 import {
   requestLoginOtp,
   RESET_LOGIN_OTP,
@@ -96,8 +97,6 @@ const SignInScreen = ({ navigation }) => {
     dispatch(requestValidateOtp(mobileNo, otpvalue));
   };
 
-
-
   const backAction = () => {
     dispatch({ type: RESET_ALL_LOGIN_FLOW }); navigation.goBack();
     return true;
@@ -119,6 +118,13 @@ const SignInScreen = ({ navigation }) => {
   return (
     <View style={[styles.container, { backgroundColor: colors.header }]}>
       <StatusBar backgroundColor={colors.header} barStyle="light-content" />
+      <Spinner
+        visible={stateData.isOtpRequestStarted || stateData.isOtpValidationStarted}
+        textContent={'Loading...'}
+        textStyle={styles.spinnerTextStyle}
+      />
+
+
       <View style={styles.header}>
 
         <Text style={styles.text_header}> Just a step away</Text>
