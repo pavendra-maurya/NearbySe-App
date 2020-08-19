@@ -39,7 +39,7 @@ function SubscriptionOrder(props) {
                 <Text style={titleStyle(colors)}>Shop Name: {orderItem.shop_name}</Text>
                 <Text style={subTitleStyle(colors)}>Item Name: {orderItem.item_name}</Text>
                 <Text style={subTitleStyle(colors)}>Item Price: {orderItem.item_price}</Text>
-                <Text style={subTitleStyle(colors)}>Quantity: {orderItem.item_quantity_unit}</Text>
+                <Text style={subTitleStyle(colors)}>Quantity: {orderItem.item_count+" "+orderItem.item_quantity_unit}</Text>
                 <Text style={titleStyle(colors)}>OrderStatus: {orderItem.order_status}</Text>
               </View>
               <Image

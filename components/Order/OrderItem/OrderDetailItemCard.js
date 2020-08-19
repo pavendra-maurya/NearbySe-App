@@ -14,9 +14,13 @@ import { useTheme } from '@react-navigation/native';
 function OrderDetailItemCard(props) {
   const { colors } = useTheme();
   const orderItem = props.orderItem
+  let opacity=1
+  if(!orderItem.is_item_available)
+        opacity=0.6
+
 
   return (
-    <View style={[cardContainerStyle(colors)  , props.style]}>
+    <View style={[cardContainerStyle(colors)  , props.style,{opacity:opacity}]}>
       <View style={cardBodyStyle(colors)}>
         <View style={cardBodyContentStyle(colors)}>
           <Text style={ titleStyle(colors)}
@@ -24,6 +28,12 @@ function OrderDetailItemCard(props) {
           <Text style={subTitleStyle(colors)} >Quantity: {orderItem.item_quantity_unit}</Text>
           <Text style={subTitleStyle(colors)} >Count: {orderItem.item_count}</Text>
          <Text style={subTitleStyle(colors)} >Cost: {orderItem.item_price}</Text>
+         { 
+            !orderItem.is_item_available?
+            <Text style={[titleStyle(colors),{color:"red"}]} >Item is not available</Text>
+            :null
+
+         }
         </View>
         <Image
           source={{

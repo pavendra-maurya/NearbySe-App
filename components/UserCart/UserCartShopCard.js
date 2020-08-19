@@ -19,7 +19,6 @@ function UserCartShopCard(props) {
     imageUrl = { uri: shopData.shop_image }
   }
 
-  const totalItemCount = shopData.cart_item_list.map(obj => obj.item_count).reduce(function(a, b){return a + b}, 0)
 
   return (
     <View style={[cardContainerStyle(colors), props.style]}>
@@ -27,7 +26,7 @@ function UserCartShopCard(props) {
         <View style={cardBodyContentStyle(colors)}>
           <Text style={titleStyle(colors)} >Shop Name: {shopData.shop_name}</Text>
           <Text style={subTitleStyle(colors)}>Total Price: {shopData.total_cart_amount}</Text>
-          <Text style={subTitleStyle(colors)}>Items: {totalItemCount}  </Text>
+          <Text style={subTitleStyle(colors)}>Total Items: {shopData.cart_item_list.length}  </Text>
         </View>
         <Image
           source={imageUrl}
