@@ -11,7 +11,7 @@ function OrderDetailsFooter(props) {
     <View style={[styles.container, props.style]}>
       <View style={styles.orderDetailsFooterContainer}>
         {
-          props.currentStatus !== "CANCELED" ?
+          props.currentStatus !== "CANCELED" && props.currentStatus !=="DELIVERED" ?
             <TouchableOpacity style={styles.orderCancelButton}
               onPress={() => {
                 Alert.alert(

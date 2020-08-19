@@ -13,22 +13,17 @@ function OrderListScreen(props) {
   const { colors } = useTheme();
   return (
     <ScrollView>
-      <View>
-        <Text></Text>
-      </View>
+      
       <View style={[cardContainerStyle(colors)  , props.style]}>
         <View style={[cardBodyStyle(colors)]}>
           <View style={[cardBodyContentStyle(colors)]}>
             <TouchableOpacity onPress={() => props.navigation.navigate("NormalOrder")}>
             <Text style={[titleStyle(colors)]}></Text>
-              <Text style={[titleStyle(colors),{fontSize: 20,alignSelf:"center"}]}>Normal Orders</Text>
+              <Text style={[titleStyle(colors),{fontSize: 20,alignSelf:"center"}]}>Regular Orders</Text>
               <Text style={[titleStyle(colors)]}></Text>
             </TouchableOpacity>
           </View>
         </View>
-      </View>
-      <View>
-        <Text></Text>
       </View>
       <View style={[cardContainerStyle(colors)  , props.style]}>
         <View style={[cardBodyStyle(colors)]}>
@@ -41,6 +36,7 @@ function OrderListScreen(props) {
           </View>
         </View>
       </View>
+      
     </ScrollView>
   );
 }

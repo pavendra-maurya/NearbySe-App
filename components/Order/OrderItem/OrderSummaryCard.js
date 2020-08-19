@@ -22,7 +22,7 @@ function OrderSummaryCard(props) {
           <Text style={titleStyle(colors)}>Date : {props.checkoutDateTime}</Text>
         </View>
         <View style={cardBodyContentStyle(colors)}>
-          <Text style={titleStyle(colors)}>Total Items : {props.totalItemCount}</Text>
+          <Text style={titleStyle(colors)}>Item count : {props.totalItemCount}</Text>
           <Text style={titleStyle(colors)}>Total Cost : {props.totalCost}</Text>
         </View>
       </View>

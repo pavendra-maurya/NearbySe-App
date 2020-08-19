@@ -40,7 +40,7 @@ function OrderDetails(props) {
           <Text style={subTitleStyle(colors)} >Ordered Date : {checkoutDateTime}</Text>
           <Text style={subTitleStyle(colors)} >Shop Name: {orderData.shop_name}</Text>
           <Text style={subTitleStyle(colors)} >Total Cost: {orderData.total_cart_amount}</Text>
-          <Text style={subTitleStyle(colors)} >Total Items: {totalItemCount}</Text>
+          <Text style={subTitleStyle(colors)} >Total Items: {orderData.cart_item_list.length}</Text>
         </View>
         <Image
           source={imageUrl}
