@@ -1,5 +1,5 @@
 import React, { Component, useEffect, useState } from "react";
-import { StyleSheet, View, StatusBar, ScrollView, ToastAndroid } from "react-native";
+import { StyleSheet, View, StatusBar, ScrollView, ToastAndroid ,SafeAreaView ,FlatList} from "react-native";
 import ShopItemCard from "../../components/ShopDetails/ShopItem/ShopItemCard";
 import Spinner from "react-native-loading-spinner-overlay";
 import { useSelector, useDispatch } from 'react-redux'
@@ -34,7 +34,23 @@ function ShopItemScreen(props) {
     return () => clearTimeout(timer);
   }, []);
 
-  if (data.isRequestLoader || isLoader)
+
+  const renderView =(data)=>{
+    return (
+      <ShopItemCard
+        style={styles.shopItemCard}
+        {...props}
+        data={data.item}
+        shopId={props.route.params.shop_id}
+        shopDetails={shopDetails()}
+        addItemCount={getAddItemInCartCount(cartShop, data.item.shop_item_id)}
+        changeFirstLandStatus={changeFirstLandStatus}
+        isFirstLand={isFirstLand}
+      />
+    );
+  }
+
+  if (data.isRequestLoader || isLoader || !data.isRequestSuccess)
     return (<Spinner
       visible={data.isRequestLoader || isLoader}
       textContent={"Loading..."}
@@ -42,27 +58,14 @@ function ShopItemScreen(props) {
     />)
   else
     return (
-      <View style={styles.container}>
-        {data.isRequestSuccess && !isLoader ? (
-          <ScrollView>
-            {data.itemDetails.shop_item_list.map(function (item, index) {
-              return (
-                <ShopItemCard
-                  key={index}
-                  style={styles.shopItemCard}
-                  {...props}
-                  data={item}
-                  shopId={props.route.params.shop_id}
-                  shopDetails={shopDetails()}
-                  addItemCount={getAddItemInCartCount(cartShop, item.shop_item_id)}
-                  changeFirstLandStatus={changeFirstLandStatus}
-                  isFirstLand={isFirstLand}
-                />
-              );
-            })}
-          </ScrollView>
-        ) : null}
-      </View>
+      <SafeAreaView  style={styles.container}>
+      <FlatList
+        data={data.itemDetails.shop_item_list||[]}
+        renderItem={renderView}
+        keyExtractor={item => item.shop_item_id}
+        initialNumToRender={10}
+      />
+      </SafeAreaView >
     );
 }
 

@@ -89,18 +89,20 @@ function ShopItemCard(props) {
             Company: {itemData.item_selling_company}
           </Text>
           <Text style={subTitleStyle(colors)}>
-            Quantity: {itemData.item_sell_perunit+" "+itemData.item_unit}
+            Quantity: {itemData.item_sell_perunit + " " + itemData.item_unit}
           </Text>
           <Text style={subTitleStyle(colors)}>
             Cost: {itemData.item_price} Rs
           </Text>
         </View>
         <Image
+          loadingIndicatorSource={ require('../../../assets/images/progress.png')}
           source={{
             uri: itemData.item_details.item_image,
           }}
           style={imageStyle(colors)}
-        ></Image>
+        />
+         
       </View>
       <View style={styles.actionBody}>
         <View>
