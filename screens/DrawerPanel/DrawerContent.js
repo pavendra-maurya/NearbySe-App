@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, ImageBackground } from "react-native";
 import {
   useTheme,
   Avatar,
@@ -25,11 +25,10 @@ export function DrawerContent(props) {
         <View style={styles.drawerContent}>
           <View style={styles.userInfoSection}>
             <View style={{ flexDirection: "row", marginTop: 15 }}>
-              <Avatar.Image
-                source={{
-                  uri: "https://api.adorable.io/avatars/50/abott@adorable.png",
-                }}
-                size={50}
+              <Avatar.Image 
+                style={{backgroundColor:paperTheme.colors.header}}
+
+                source={require('../../assets/images/default-profile.png')}
               />
               <View style={{ marginLeft: 15, flexDirection: "column" }}>
                 {/* <Title style={styles.title}>Pavendra</Title> */}

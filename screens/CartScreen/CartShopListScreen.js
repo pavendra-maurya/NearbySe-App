@@ -12,34 +12,38 @@ function CartShopListScreen(props) {
     dispatch({ type: REQUEST_FETCH_CART })
   }, [data.checkoutDetails.order_id]);
 
-  return (
-    <View style={styles.container}>
-     <Spinner
+  if (data.isRequestLoader)
+    return (
+      <Spinner
         visible={data.isRequestLoader}
         textContent={'Loading...'}
         textStyle={styles.spinnerTextStyle}
       />
-      {
-        data.isRequestSuccess ?
-          <ScrollView >
-            {
-              data.cartDetails.map(function (itemData, index) {
-                return <TouchableOpacity key={index}
-                  onPress={() => {
-                    props.navigation.navigate("CartItemsScreen",{
-                      cart_shop_id:itemData.cart_shop_id
-                    })
-                  }}
-                >
-                  <UserCartShopCard style={styles.userCartShopCard} {...props} data ={itemData}/>
-                </TouchableOpacity>
-              })
-            }
-          </ScrollView>
-          : null
-      }
-    </View>
-  );
+    )
+  else
+    return (
+      <View style={styles.container}>
+        {
+          data.isRequestSuccess ?
+            <ScrollView >
+              {
+                data.cartDetails.map(function (itemData, index) {
+                  return <TouchableOpacity key={index}
+                    onPress={() => {
+                      props.navigation.navigate("CartItemsScreen", {
+                        cart_shop_id: itemData.cart_shop_id
+                      })
+                    }}
+                  >
+                    <UserCartShopCard style={styles.userCartShopCard} {...props} data={itemData} />
+                  </TouchableOpacity>
+                })
+              }
+            </ScrollView>
+            : null
+        }
+      </View>
+    );
 }
 
 

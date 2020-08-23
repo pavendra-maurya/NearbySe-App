@@ -26,7 +26,6 @@ const ShopListScreen = (props) => {
   const dispatch = useDispatch();
   const [isLoader, setLoader] = React.useState(false)
   useEffect(() => {
-
     fetchLocation();
     if (data.searchLatitude !== 0)
       dispatch({
@@ -39,8 +38,6 @@ const ShopListScreen = (props) => {
     dispatch({ type: REQUEST_FETCH_CART })
   }, [data.searchLatitude]);
 
-
- 
   const fetchLocation = async () => {
     try {
       const SearchLocation = await AsyncStorage.getItem('defaultSearchLocation');
@@ -127,44 +124,46 @@ const ShopListScreen = (props) => {
     );
   }
 
-
-  return (
-    <View style={styles.container}>
-      <Spinner
-        visible={data.isRequestLoader || isLoader}
-        textContent={'Loading...'}
-        textStyle={styles.spinnerTextStyle}
-      />
-      {
-        data.isRequestSuccess ?
-          <ScrollView >
-            {
-              data.shopDetails.length > 0 ?
-                data.shopDetails.map(function (shop, index) {
-                  return < TouchableOpacity key={index}
-                    onPress={() => props.navigation.navigate("ShopItemScreen", {
-                      shop_id: shop.shop_id
-                    })
-                    }>
-                    <ShopDetailsCard style={styles.shopDetailsCard}  {...props} data={shop} />
-                  </TouchableOpacity>
-                })
-                : <View style={[cardContainerStyle(colors),{padding:20,marginTop:150,borderWidth:0,elevation:0}]}>
-                  <View style={cardBodyStyle(colors)}>
-                    <View style={cardBodyContentStyle(colors)}>
-                    <Text style={[titleStyle(colors), { fontSize: 22 }]} >
-                      There is no shop at this location, please change the location.
-                      
-                    </Text>
+  if(data.isRequestLoader || isLoader)
+    return(  <Spinner
+      visible={data.isRequestLoader || isLoader}
+      textContent={'Loading...'}
+      textStyle={styles.spinnerTextStyle}
+    />)
+  else
+    return (
+      <View style={styles.container}>
+      
+        {
+          data.isRequestSuccess ?
+            <ScrollView >
+              {
+                data.shopDetails.length > 0 ?
+                  data.shopDetails.map(function (shop, index) {
+                    return < TouchableOpacity key={index}
+                      onPress={() => props.navigation.navigate("ShopItemScreen", {
+                        shop_id: shop.shop_id
+                      })
+                      }>
+                      <ShopDetailsCard style={styles.shopDetailsCard}  {...props} data={shop} />
+                    </TouchableOpacity>
+                  })
+                  : <View style={[cardContainerStyle(colors),{padding:20,marginTop:150,borderWidth:0,elevation:0}]}>
+                    <View style={cardBodyStyle(colors)}>
+                      <View style={cardBodyContentStyle(colors)}>
+                      <Text style={[titleStyle(colors), { fontSize: 22 }]} >
+                        There is no shop at this location, please change the location.
+                        
+                      </Text>
+                      </View>
                     </View>
                   </View>
-                </View>
-            }
-          </ScrollView>
-          : null
-      }
-    </View>
-  );
+              }
+            </ScrollView>
+            : null
+        }
+      </View>
+    );
 };
 
 export default ShopListScreen;

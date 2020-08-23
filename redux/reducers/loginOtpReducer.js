@@ -21,6 +21,7 @@ const initialState = {
   isOtpValidationSuccess:false,
   otpErrorMsg:[],
   token:"",
+  newUser:false
 }
 
 const LoginReducer = (state = initialState, { type, data }) => {
@@ -83,6 +84,7 @@ const LoginReducer = (state = initialState, { type, data }) => {
               isOtpValidationSuccess:true,
               otpErrorMsg:[],
               token:data.token,
+              newUser:data.newUser,
             };
 
       case RESET_OTP_VALIDATION: 

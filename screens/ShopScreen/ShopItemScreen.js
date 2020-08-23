@@ -11,15 +11,10 @@ function ShopItemScreen(props) {
   const dispatch = useDispatch();
   const [isLoader, setLoader] = useState(true)
   const cartShop = data.cartDetails.filter(obj => obj.shop_id == props.route.params.shop_id)[0];
-
   const [isFirstLand, setIsFirstLand] = useState(true)
-
   const changeFirstLandStatus = () => {
     setIsFirstLand(false)
   }
-
-
-
   const shopDetails = () => {
     return {
       shop_id: data.itemDetails.shop_id,
@@ -30,7 +25,6 @@ function ShopItemScreen(props) {
       shop_location: data.itemDetails.shop_location,
     }
   }
-
   useEffect(() => {
     dispatch({
       type: REQUEST_FETCH_ITEM,
@@ -40,34 +34,36 @@ function ShopItemScreen(props) {
     return () => clearTimeout(timer);
   }, []);
 
-  return (
-    <View style={styles.container}>
-      <Spinner
-        visible={data.isRequestLoader || isLoader}
-        textContent={"Loading..."}
-        textStyle={styles.spinnerTextStyle}
-      />
-      {data.isRequestSuccess && !isLoader ? (
-        <ScrollView>
-          {data.itemDetails.shop_item_list.map(function (item, index) {
-            return (
-              <ShopItemCard
-                key={index}
-                style={styles.shopItemCard}
-                {...props}
-                data={item}
-                shopId={props.route.params.shop_id}
-                shopDetails={shopDetails()}
-                addItemCount={getAddItemInCartCount(cartShop, item.shop_item_id)}
-                changeFirstLandStatus={changeFirstLandStatus}
-                isFirstLand={isFirstLand}
-              />
-            );
-          })}
-        </ScrollView>
-      ) : null}
-    </View>
-  );
+  if (data.isRequestLoader || isLoader)
+    return (<Spinner
+      visible={data.isRequestLoader || isLoader}
+      textContent={"Loading..."}
+      textStyle={styles.spinnerTextStyle}
+    />)
+  else
+    return (
+      <View style={styles.container}>
+        {data.isRequestSuccess && !isLoader ? (
+          <ScrollView>
+            {data.itemDetails.shop_item_list.map(function (item, index) {
+              return (
+                <ShopItemCard
+                  key={index}
+                  style={styles.shopItemCard}
+                  {...props}
+                  data={item}
+                  shopId={props.route.params.shop_id}
+                  shopDetails={shopDetails()}
+                  addItemCount={getAddItemInCartCount(cartShop, item.shop_item_id)}
+                  changeFirstLandStatus={changeFirstLandStatus}
+                  isFirstLand={isFirstLand}
+                />
+              );
+            })}
+          </ScrollView>
+        ) : null}
+      </View>
+    );
 }
 
 export default ShopItemScreen;

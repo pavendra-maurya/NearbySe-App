@@ -1,38 +1,49 @@
 import React, { useEffect } from "react";
-import { View, ActivityIndicator } from "react-native";
+import { View, StyleSheet } from "react-native";
 import {
   NavigationContainer,
   DefaultTheme as NavigationDefaultTheme,
   DarkTheme as NavigationDarkTheme,
 } from "@react-navigation/native";
 import RootDrawerNavigator from "../DrawerPanel/RootDrawerNavigator";
+import Spinner from 'react-native-loading-spinner-overlay';
+import ProfileUpdate from '../RootScreen/ProfileUpdate'
 import {
   Provider as PaperProvider,
   DefaultTheme as PaperDefaultTheme,
   DarkTheme as PaperDarkTheme,
 } from "react-native-paper";
-import LoginStackScreen from "./LoginStackScreen";
+
+import SplashScreen from './SplashScreen';
+import SignInScreen from './SignInScreen';
 import { AuthContext } from "../../components/context";
 import AsyncStorage from "@react-native-community/async-storage";
 import { createStackNavigator } from "@react-navigation/stack";
-import { REQUEST_SET_TOKEN, 
-  REQUEST_UPDATE_SEARCH_LOACTION, 
-  REQUEST_FETCH_PROFILE 
+import {
+  REQUEST_SET_TOKEN,
+  REQUEST_UPDATE_SEARCH_LOACTION,
+  REQUEST_FETCH_PROFILE
 } from '../../redux/actions/actions'
 import { useDispatch } from 'react-redux'
 import UserLocationMap from '../ProfileScreen/UserMap'
 import AddNewAddressScreen from '../ProfileScreen/AddNewAddressScreen'
+
+
+const LoginStack = createStackNavigator();
+
+const LoginStackScreen = () => (
+  <LoginStack.Navigator headerMode='none' initialRouteName="SplashScreen" >
+    <LoginStack.Screen name="SplashScreen" component={SplashScreen} />
+    <LoginStack.Screen name="SignInScreen" component={SignInScreen} />
+  </LoginStack.Navigator>
+);
 
 const StartScreen = () => {
 
   const reduxDispatch = useDispatch();
   const RootStackNavigator = createStackNavigator();
   const [isDarkTheme, setIsDarkTheme] = React.useState(false);
-  const initialLoginState = {
-    isLoading: true,
-    userName: null,
-    userToken: null,
-  };
+  const initialLoginState = { isLoading: true, userToken: null, userName: null, newUser: false };
 
   const CustomDefaultTheme = {
     ...NavigationDefaultTheme,
@@ -76,14 +87,16 @@ const StartScreen = () => {
         return {
           ...prevState,
           userToken: action.token,
+          newUser: action.newUser,
           isLoading: false,
         };
       case "LOGIN":
         return {
           ...prevState,
-          userName: action.id,
           userToken: action.token,
+          userName: action.id,
           isLoading: false,
+          newUser: action.newUser,
         };
       case "LOGOUT":
         return {
@@ -91,35 +104,47 @@ const StartScreen = () => {
           userName: null,
           userToken: null,
           isLoading: false,
+          newUser: false
+        };
+
+      case "SET_NEW_USER":
+        return {
+          ...prevState,
+          newUser: action.newUser,
         };
     }
   };
 
-  const [loginState, dispatch] = React.useReducer(
-    loginReducer,
-    initialLoginState
-  );
+
+
+  const [loginState, dispatch] = React.useReducer(loginReducer, initialLoginState);
+
+  const setNewUser = (newUser) => {
+    dispatch({ type: "SET_NEW_USER", newUser: newUser });
+  }
 
   const authContext = React.useMemo(
     () => ({
-      signIn: async (mobileNumber, userToken) => {
+      signIn: async (mobileNumber, userToken, newUser) => {
         try {
-          await AsyncStorage.setItem("userToken", userToken);
+          await AsyncStorage.setItem("userDetails", JSON.stringify({ "userToken": userToken, "newUser": newUser.toString() }));
         } catch (e) {
           console.log(e);
         }
-        dispatch({ type: "LOGIN", id: mobileNumber, token: userToken });
+        dispatch({ type: "LOGIN", id: mobileNumber, token: userToken, newUser: newUser });
       },
       signOut: async () => {
         try {
-          await AsyncStorage.removeItem("userToken");
+          dispatch({ type: "LOGOUT" });
+          await AsyncStorage.removeItem("userDetails");
+          console.log("Deleting/Removing token id ")
         } catch (e) {
-          console.log(e);
+          console.log("Error in removing token method "+e);
+          return false;
         }
 
-        dispatch({ type: "LOGOUT" });
-      },
 
+      },
       toggleTheme: () => {
         setIsDarkTheme((isDarkTheme) => !isDarkTheme);
       },
@@ -131,13 +156,19 @@ const StartScreen = () => {
   useEffect(() => {
     setTimeout(async () => {
       let userToken = null;
+      let newUser = false;
       try {
         // uncomment for  to Login
-        userToken = await AsyncStorage.getItem('userToken');
-       // Delete this hard coded value
-
-       // userToken = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4OTM5MzI1ODEwIiwic2NvcGVzIjoiUk9MRV9TRUxMRVIsUk9MRV9VU0VSIiwiaWF0IjoxNTkxNDMzODk0LCJleHAiOjE2MjI1Mzc4OTR9.HRg0XpKwSmRxN3c4bPZ1ckLL7vELAU52mbWhu77xhKE";
+        console.log("Fecting user  token id ")
+        let userDetails = await AsyncStorage.getItem("userDetails");
+        userDetails = JSON.parse(userDetails)
+        userToken = userDetails.userToken;
+        newUser = userDetails.newUser;
+        newUser = (newUser == 'true')
+        // Delete this hard coded value
+        // userToken = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4OTM5MzI1ODEwIiwic2NvcGVzIjoiUk9MRV9TRUxMRVIsUk9MRV9VU0VSIiwiaWF0IjoxNTkxNDMzODk0LCJleHAiOjE2MjI1Mzc4OTR9.HRg0XpKwSmRxN3c4bPZ1ckLL7vELAU52mbWhu77xhKE";
         reduxDispatch({ type: REQUEST_SET_TOKEN, data: userToken })
+
         const SearchLocation = await AsyncStorage.getItem('defaultSearchLocation');
         if (SearchLocation != null) {
           const loactionData = JSON.parse(SearchLocation)
@@ -153,51 +184,44 @@ const StartScreen = () => {
       } catch (e) {
         console.log(e);
       }
-      dispatch({ type: "RETRIEVE_TOKEN", token: userToken });
+      dispatch({ type: "RETRIEVE_TOKEN", token: userToken, newUser: newUser });
     }, 1000);
+
   }, []);
 
   if (loginState.isLoading) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-        <ActivityIndicator size="large" />
+      <View>
+        <Spinner visible={true} textContent={'Loading...'} textStyle={styles.spinnerTextStyle} />
       </View>
     );
   }
-
-  
-
 
   return (
     <PaperProvider theme={theme}>
       <AuthContext.Provider value={authContext}>
         <NavigationContainer theme={theme}>
-          {loginState.userToken !== null ? (
-            <RootStackNavigator.Navigator
-              initialRouteName={RootDrawerNavigator}
-              headerMode="none"
-            >
-              <RootStackNavigator.Screen
-                name="RootDrawerNavigator"
-                component={RootDrawerNavigator}
-              />
-              <RootStackNavigator.Screen
-                name="UserLocationMap"
-                component={UserLocationMap}
-              />
-              <RootStackNavigator.Screen
-                name="AddNewAddressScreen"
-                component={AddNewAddressScreen}
-              />
-            </RootStackNavigator.Navigator>
-          ) : (
-              <LoginStackScreen />
-            )}
+          {loginState.userToken !== null ?
+            loginState.newUser ?
+              <ProfileUpdate setNewUser={setNewUser} />
+              :
+              <RootStackNavigator.Navigator initialRouteName={RootDrawerNavigator} headerMode="none"  >
+                <RootStackNavigator.Screen name="RootDrawerNavigator" component={RootDrawerNavigator} />
+                <RootStackNavigator.Screen name="UserLocationMap" component={UserLocationMap} />
+                <RootStackNavigator.Screen name="AddNewAddressScreen" component={AddNewAddressScreen} />
+              </RootStackNavigator.Navigator>
+            :
+            <LoginStackScreen />
+          }
         </NavigationContainer>
       </AuthContext.Provider>
     </PaperProvider>
   );
 };
 
-
 export default StartScreen;
+const styles = StyleSheet.create({
+  spinnerTextStyle: {
+    color: '#FFF',
+  }
+})

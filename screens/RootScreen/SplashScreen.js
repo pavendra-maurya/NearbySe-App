@@ -6,21 +6,14 @@ import {
   Dimensions,
   StyleSheet,
   StatusBar,
-  Image,
 } from "react-native";
 import * as Animatable from "react-native-animatable";
-
-import { useDispatch,useSelector } from "react-redux";
 import LinearGradient from "react-native-linear-gradient";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import { useTheme } from "@react-navigation/native";
-import { Colors } from "react-native-paper";
-
 
 const SplashScreen = ({ navigation }) => {
   const { colors } = useTheme();
-  const stateData = useSelector((state) => state).loginOtpReducer;
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <StatusBar backgroundColor={colors.background} barStyle="light-content" />
@@ -52,9 +45,9 @@ const SplashScreen = ({ navigation }) => {
         >
           Login to your neighborhood market!
         </Text>
-        <Text style={styles.text}>Sign in with account</Text>
+        <Text style={styles.text}>Sign in with number</Text>
         <View style={styles.button}>
-          <TouchableOpacity onPress={() => navigation.navigate("SignInScreen",{})}>
+          <TouchableOpacity onPress={() => navigation.navigate("SignInScreen", {})}>
             <LinearGradient
               colors={[colors.header, colors.header]}
               style={styles.signIn}

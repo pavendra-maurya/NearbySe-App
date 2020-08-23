@@ -20,8 +20,8 @@ import { REQUEST_UPDATE_PROFILE } from '../../redux/actions/actions'
 const App = (props) => {
   const { colors } = useTheme();
   const data = useSelector(state => state.reduxStateData)
-  const [name, onChangeName] = React.useState(data.profileDetails.user_email);
-  const [email, onChangeEmail] = React.useState(data.profileDetails.user_name);
+  const [name, onChangeName] = React.useState(data.profileDetails.user_name);
+  const [email, onChangeEmail] = React.useState(data.profileDetails.user_email);
   const [isLoader, setIsLoader] = React.useState(false);
   const dispatch = useDispatch();
   const updateProfileDetails = () => {

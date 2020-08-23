@@ -27,7 +27,7 @@ import {
 import { useSelector, useDispatch } from "react-redux";
 
 const SignInScreen = ({ navigation }) => {
-  // Get Rudux state and dispatch
+  // Get Redux state and dispatch
   const stateData = useSelector((state) => state).loginOtpReducer;
   const dispatch = useDispatch();
 
@@ -79,15 +79,12 @@ const SignInScreen = ({ navigation }) => {
     // call to api for otp generation
     dispatch(requestLoginOtp(mobileNo));
   };
-
   const resetLoginReduxState = () => {
     dispatch({ type: RESET_LOGIN_OTP });
   };
-
   const resetOtpValidationReduxState = () => {
     dispatch({ type: RESET_OTP_VALIDATION });
   };
-
   const validateOtpHandle = (mobileNo, otpvalue) => {
     if (otpvalue.trim().length != 6) {
       Alert.alert("Wrong Input!", "enter 6 digit otp", [{ text: "Ok" }]);
@@ -96,18 +93,14 @@ const SignInScreen = ({ navigation }) => {
     //Api call for otp Validation
     dispatch(requestValidateOtp(mobileNo, otpvalue));
   };
-
   const backAction = () => {
     dispatch({ type: RESET_ALL_LOGIN_FLOW }); navigation.goBack();
     return true;
   };
 
-
-
   useEffect(() => {
     if (stateData.isOtpValidationSuccess) {
-      let token = stateData.token;
-      signIn(data.mobileNo, token);
+      signIn(data.mobileNo, stateData.token, stateData.newUser);
     }
     BackHandler.addEventListener("hardwareBackPress", backAction);
 
@@ -123,10 +116,7 @@ const SignInScreen = ({ navigation }) => {
         textContent={'Loading...'}
         textStyle={styles.spinnerTextStyle}
       />
-
-
       <View style={styles.header}>
-
         <Text style={styles.text_header}> Just a step away</Text>
       </View>
       <Animatable.View
@@ -169,40 +159,23 @@ const SignInScreen = ({ navigation }) => {
                     maxLength={10}
                   />
                 </View>
-                {data.isValidMobile ? null : (
-                  <Animatable.View animation="fadeInLeft" duration={500}>
-                    <Text style={styles.errorMsg}>
-                      Mobile number must be 10 characters long
+                {
+                  data.isValidMobile ? null : (
+                    <Animatable.View animation="fadeInLeft" duration={500}>
+                      <Text style={styles.errorMsg}>
+                        Mobile number must be 10 characters long
                 </Text>
-                  </Animatable.View>
-                )}
+                    </Animatable.View>
+                  )}
               </View>
             )}
-
-        {stateData.isOtpRequestSuccess ? (
-          <View style={styles.button}>
-            <TouchableOpacity
-              style={styles.signIn}
-              onPress={() => {
-                validateOtpHandle(data.mobileNo, data.otp);
-              }}
-            >
-              <LinearGradient
-                colors={[colors.header, colors.header]}
-                style={styles.signIn}
-              >
-                <Text style={[styles.textSign, { color: "#fff" }]}>
-                  Verify OTP
-                </Text>
-              </LinearGradient>
-            </TouchableOpacity>
-          </View>
-        ) : (
+        {
+          stateData.isOtpRequestSuccess ? (
             <View style={styles.button}>
               <TouchableOpacity
                 style={styles.signIn}
                 onPress={() => {
-                  sendOtpHandle(data.mobileNo);
+                  validateOtpHandle(data.mobileNo, data.otp);
                 }}
               >
                 <LinearGradient
@@ -210,24 +183,47 @@ const SignInScreen = ({ navigation }) => {
                   style={styles.signIn}
                 >
                   <Text style={[styles.textSign, { color: "#fff" }]}>
-                    Sign In
+                    Verify OTP
                 </Text>
                 </LinearGradient>
               </TouchableOpacity>
             </View>
-          )}
+          ) : (
+              <View style={styles.button}>
+                <TouchableOpacity
+                  style={styles.signIn}
+                  onPress={() => {
+                    sendOtpHandle(data.mobileNo);
+                  }}
+                >
+                  <LinearGradient
+                    colors={[colors.header, colors.header]}
+                    style={styles.signIn}
+                  >
+                    <Text style={[styles.textSign, { color: "#fff" }]}>
+                      Sign In
+                </Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </View>
+            )
+        }
 
-        {stateData.isOtpRequestFailed
-          ? Alert.alert("Wrong Input!", stateData.loginErrorMsg[0], [
-            { text: "Ok", onPress: () => resetLoginReduxState() },
-          ])
-          : null}
+        {
+          stateData.isOtpRequestFailed
+            ? Alert.alert("Wrong Input!", stateData.loginErrorMsg[0], [
+              { text: "Ok", onPress: () => resetLoginReduxState() },
+            ])
+            : null
+        }
 
-        {stateData.isOtpValidationFailed
-          ? Alert.alert("Wrong Input!", stateData.otpErrorMsg[0], [
-            { text: "Ok", onPress: () => resetOtpValidationReduxState() },
-          ])
-          : null}
+        {
+          stateData.isOtpValidationFailed
+            ? Alert.alert("Wrong Input!", stateData.otpErrorMsg[0], [
+              { text: "Ok", onPress: () => resetOtpValidationReduxState() },
+            ])
+            : null
+        }
       </Animatable.View>
     </View>
   );
@@ -270,7 +266,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-
+  spinnerTextStyle: {
+    color: '#FFF',
+  },
   actionError: {
     flexDirection: "row",
     marginTop: 10,

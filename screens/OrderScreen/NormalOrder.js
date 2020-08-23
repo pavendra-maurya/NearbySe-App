@@ -6,34 +6,35 @@ import { useSelector, useDispatch } from 'react-redux'
 import { REQUEST_FETCH_ORDER } from '../../redux/actions/actions'
 
 function NormalOrder(props) {
-
   const data = useSelector(state => state.reduxStateData)
   const dispatch = useDispatch();
+
   useEffect(() => {
-    dispatch({type : REQUEST_FETCH_ORDER})
+    dispatch({ type: REQUEST_FETCH_ORDER })
   }, []);
 
-  return (
-    <View style={styles.container}>
-      <Spinner
-        visible={data.isRequestLoader}
-        textContent={'Loading...'}
-        textStyle={styles.spinnerTextStyle}
-      />
-      {
-        data.isRequestSuccess ?
-          <ScrollView >
-            {
-              data.orderDetails.map(function (order, index) {
-                return <OrderDetails key={index} style={styles.orderDetails} orderData={order} {...props} />
-              })
-            }
-          </ScrollView>
-          : null
-      }
-
-    </View>
-  );
+  if (data.isRequestLoader)
+    return (<Spinner
+      visible={data.isRequestLoader}
+      textContent={'Loading...'}
+      textStyle={styles.spinnerTextStyle}
+    />)
+  else
+    return (
+      <View style={styles.container}>
+        {
+          data.isRequestSuccess ?
+            <ScrollView >
+              {
+                data.orderDetails.map(function (order, index) {
+                  return <OrderDetails key={index} style={styles.orderDetails} orderData={order} {...props} />
+                })
+              }
+            </ScrollView>
+            : null
+        }
+      </View>
+    );
 }
 
 const styles = StyleSheet.create({
