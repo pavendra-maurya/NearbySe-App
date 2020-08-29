@@ -124,9 +124,9 @@ const ShopListStackScreen = ({ navigation }) => {
       }} />
       <ShopListStack.Screen name="ShopItemScreen" component={ShopItemScreen}
         options={{
-          headerTitleStyle: { alignSelf: 'center' },
-          title: "Select Items"
+          // headerTitleStyle: { alignSelf: 'center' },
           // title: headerName,
+
         }}
       />
     </ShopListStack.Navigator>);

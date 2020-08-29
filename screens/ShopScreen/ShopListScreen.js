@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect} from 'react';
 import { View, ScrollView, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import ShopDetailsCard from '../../components/ShopDetails/ShopDetailsCard'
 import { useSelector, useDispatch } from 'react-redux'
@@ -21,6 +21,7 @@ import {
 } from '../../components/common/color'
 
 const ShopListScreen = (props) => {
+  
   const { colors } = useTheme();
   const data = useSelector(state => state.reduxStateData)
   const dispatch = useDispatch();
@@ -37,6 +38,9 @@ const ShopListScreen = (props) => {
       })
     dispatch({ type: REQUEST_FETCH_CART })
   }, [data.searchLatitude]);
+
+
+
 
   const fetchLocation = async () => {
     try {

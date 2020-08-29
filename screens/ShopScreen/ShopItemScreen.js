@@ -1,13 +1,28 @@
-import React, { Component, useEffect, useState } from "react";
-import { StyleSheet, View, StatusBar, ScrollView, ToastAndroid ,SafeAreaView ,FlatList} from "react-native";
+import React, { Component, useEffect, useState, useLayoutEffect } from "react";
+import {
+  StyleSheet, View, TouchableOpacity,
+  SafeAreaView,
+  FlatList,
+  TextInput,
+  Dimensions,
+  Text
+} from "react-native";
 import ShopItemCard from "../../components/ShopDetails/ShopItem/ShopItemCard";
 import Spinner from "react-native-loading-spinner-overlay";
 import { useSelector, useDispatch } from 'react-redux'
 import { REQUEST_FETCH_ITEM } from "../../redux/actions/actions";
+import Icon from "react-native-vector-icons/MaterialIcons";
 
 
 function ShopItemScreen(props) {
+  const [search, setSearch] = useState('')
+  const [isSearchAllow, setIsSearchAllow] = useState(false)
+  const { width, height } = Dimensions.get('window');
+
+  const [inputBoxSize, setInputBoxSize] = useState(100)
   const data = useSelector((state) => state.reduxStateData);
+  const [itemDetails, setItemDetails] = useState(data.itemDetails.shop_item_list || [])
+  const [filteredItemDetails, setFilteredItemDetails] = useState(itemDetails)
   const dispatch = useDispatch();
   const [isLoader, setLoader] = useState(true)
   const cartShop = data.cartDetails.filter(obj => obj.shop_id == props.route.params.shop_id)[0];
@@ -35,7 +50,103 @@ function ShopItemScreen(props) {
   }, []);
 
 
-  const renderView =(data)=>{
+  const SearchFilterFunction = (text) => {
+    const newData = itemDetails.filter(function (item) {
+      const itemData = item.item_details.item_name ? item.item_details.item_name.toUpperCase() : ''.toUpperCase();
+      const textData = text.toUpperCase();
+      return itemData.indexOf(textData) > -1;
+    });
+    setFilteredItemDetails(newData)
+    console.log("fdfdfdddffd  " + text)
+    setSearch(text)
+  }
+
+  React.useLayoutEffect(() => {
+    props.navigation.setOptions({
+
+      headerTitle: () => (
+        <View style={{ alignItems: "center", fontSize: 20 }}>
+          {
+            isSearchAllow ?
+              null
+              : <Text style={{
+                fontSize: 20,
+                fontWeight: "bold", 
+                color: "white"
+              }}>Select Items</Text>
+          }
+        </View>
+      ),
+
+      headerLeft: () => (
+        <View>
+          {
+            isSearchAllow ?
+              <TouchableOpacity onPress={() => { SearchFilterFunction(''); setIsSearchAllow(false) }} style={{ marginLeft: 10 }}>
+                <Icon
+                  name="keyboard-backspace"
+                  size={25}
+                  color="white"
+                />
+              </TouchableOpacity>
+              : <TouchableOpacity onPress={() => { props.navigation.goBack() }} style={{ marginLeft: 10 }}>
+                <Icon
+                  name="keyboard-backspace"
+                  size={25}
+                  color="white"
+                />
+              </TouchableOpacity>
+          }
+        </View>
+
+      ),
+
+      headerRight: () => (
+        <View style={{ flexDirection: "row", marginRight: 10, alignContent: "center", alignItems: "center" }}>
+
+          {
+            isSearchAllow ?
+              <View style={{ flexDirection: "row", alignContent: "center", alignItems: "center" }}>
+                <TextInput
+                  placeholder={"Search Items"}
+                  clearButtonMode={"always"}
+                  defaultValue={search}
+                  onBlur={() => setInputBoxSize(100)}
+                  onFocus={() => setInputBoxSize(200)}
+                  onChangeText={text => SearchFilterFunction(text)}
+                  style={{
+                    height: 38,
+                    width: width * 2.8 / 4,
+                    color: "white",
+                    fontSize: 16,
+                    borderRadius: 10,
+                  }}
+                />
+                <TouchableOpacity onPress={() => { setIsSearchAllow(false); SearchFilterFunction(''); }} >
+                  <Icon
+                    name="cancel"
+                    size={25}
+                    color="white"
+                  />
+                </TouchableOpacity>
+              </View>
+              :
+              <TouchableOpacity onPress={() => setIsSearchAllow(true)}>
+                <Icon
+                  name="search"
+                  size={25}
+                  color="white"
+                />
+              </TouchableOpacity>
+          }
+
+
+        </View>
+      ),
+    });
+  }, [isSearchAllow]);
+
+  const renderView = (data) => {
     return (
       <ShopItemCard
         style={styles.shopItemCard}
@@ -58,13 +169,13 @@ function ShopItemScreen(props) {
     />)
   else
     return (
-      <SafeAreaView  style={styles.container}>
-      <FlatList
-        data={data.itemDetails.shop_item_list||[]}
-        renderItem={renderView}
-        keyExtractor={item => item.shop_item_id}
-        initialNumToRender={10}
-      />
+      <SafeAreaView style={styles.container}>
+        <FlatList
+          data={filteredItemDetails}
+          renderItem={renderView}
+          keyExtractor={item => item.shop_item_id}
+          initialNumToRender={10}
+        />
       </SafeAreaView >
     );
 }
