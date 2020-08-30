@@ -43,6 +43,7 @@ function OrderDetails(props) {
           <Text style={subTitleStyle(colors)} >Total Items: {orderData.cart_item_list.length}</Text>
         </View>
         <Image
+        loadingIndicatorSource={ require('../../assets/images/progress.png')}
           source={imageUrl}
           style={imageStyle(colors)}
         />

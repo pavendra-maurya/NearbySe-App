@@ -23,6 +23,7 @@ function SubscriptionItemCard(props) {
           <Text style={subTitleStyle(colors)}>Price: {itemData.item_price}</Text>
         </View>
         <Image
+        loadingIndicatorSource={ require('../../../assets/images/progress.png')}
           source={
             {
               uri: itemData.item_details.item_image

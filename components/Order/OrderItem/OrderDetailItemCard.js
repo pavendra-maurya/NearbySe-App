@@ -36,6 +36,7 @@ function OrderDetailItemCard(props) {
          }
         </View>
         <Image
+        loadingIndicatorSource={ require('../../../assets/images/progress.png')}
           source={{
             uri: orderItem.item_image,
           }}

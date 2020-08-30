@@ -28,6 +28,7 @@ function SubscribedItemsListCard(props) {
           <Text style={subTitleStyle(colors)}>Item Count: {itemData.item_count}</Text>
         </View>
         <Image
+        loadingIndicatorSource={ require('../../assets/images/progress.png')}
           source={{
             uri: itemData.item_image
           }}

@@ -52,6 +52,7 @@ function CardWithTwoButtons(props) {
           <Text style={subTitleStyle(colors)}>Price : {itemData.item_price}</Text>
         </View>
         <Image
+          loadingIndicatorSource={ require('../../../assets/images/progress.png')}
           source={
             // require("../../../assets/images/cardImage10.png")
             {

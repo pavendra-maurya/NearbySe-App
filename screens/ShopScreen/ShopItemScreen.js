@@ -13,12 +13,10 @@ import { useSelector, useDispatch } from 'react-redux'
 import { REQUEST_FETCH_ITEM } from "../../redux/actions/actions";
 import Icon from "react-native-vector-icons/MaterialIcons";
 
-
 function ShopItemScreen(props) {
   const [search, setSearch] = useState('')
   const [isSearchAllow, setIsSearchAllow] = useState(false)
   const { width, height } = Dimensions.get('window');
-
   const [inputBoxSize, setInputBoxSize] = useState(100)
   const data = useSelector((state) => state.reduxStateData);
   const [itemDetails, setItemDetails] = useState(data.itemDetails.shop_item_list || [])
@@ -139,8 +137,6 @@ function ShopItemScreen(props) {
                 />
               </TouchableOpacity>
           }
-
-
         </View>
       ),
     });

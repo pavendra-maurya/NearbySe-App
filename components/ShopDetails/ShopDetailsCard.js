@@ -35,6 +35,7 @@ function ShopDetailsCard(props) {
           </Text>
         </View>
         <Image
+          loadingIndicatorSource={ require('../../assets/images/progress.png')}
           source={imageUrl}
           style={imageStyle(colors)}
         />
