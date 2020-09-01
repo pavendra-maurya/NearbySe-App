@@ -17,9 +17,8 @@ function ShopItemScreen(props) {
   const [search, setSearch] = useState('')
   const [isSearchAllow, setIsSearchAllow] = useState(false)
   const { width, height } = Dimensions.get('window');
-  const [inputBoxSize, setInputBoxSize] = useState(100)
   const data = useSelector((state) => state.reduxStateData);
-  const [itemDetails, setItemDetails] = useState(data.itemDetails.shop_item_list || [])
+  const itemDetails = data.itemDetails.shop_item_list || []
   const [filteredItemDetails, setFilteredItemDetails] = useState(itemDetails)
   const dispatch = useDispatch();
   const [isLoader, setLoader] = useState(true)
@@ -55,7 +54,6 @@ function ShopItemScreen(props) {
       return itemData.indexOf(textData) > -1;
     });
     setFilteredItemDetails(newData)
-    console.log("fdfdfdddffd  " + text)
     setSearch(text)
   }
 
@@ -69,7 +67,7 @@ function ShopItemScreen(props) {
               null
               : <Text style={{
                 fontSize: 20,
-                fontWeight: "bold", 
+                fontWeight: "bold",
                 color: "white"
               }}>Select Items</Text>
           }
@@ -80,20 +78,19 @@ function ShopItemScreen(props) {
         <View>
           {
             isSearchAllow ?
-              <TouchableOpacity onPress={() => { SearchFilterFunction(''); setIsSearchAllow(false) }} style={{ marginLeft: 10 }}>
-                <Icon
-                  name="keyboard-backspace"
-                  size={25}
-                  color="white"
-                />
-              </TouchableOpacity>
-              : <TouchableOpacity onPress={() => { props.navigation.goBack() }} style={{ marginLeft: 10 }}>
-                <Icon
-                  name="keyboard-backspace"
-                  size={25}
-                  color="white"
-                />
-              </TouchableOpacity>
+              <Icon
+                name="keyboard-backspace"
+                size={25}
+                color="white"
+                onPress={() => { SearchFilterFunction(''); setIsSearchAllow(false) }} style={{ marginLeft: 10 }}
+              />
+              :
+              <Icon
+                name="keyboard-backspace"
+                size={25}
+                color="white"
+                onPress={() => { props.navigation.goBack() }} style={{ marginLeft: 10 }}
+              />
           }
         </View>
 
@@ -109,33 +106,29 @@ function ShopItemScreen(props) {
                   placeholder={"Search Items"}
                   clearButtonMode={"always"}
                   defaultValue={search}
-                  onBlur={() => setInputBoxSize(100)}
-                  onFocus={() => setInputBoxSize(200)}
                   onChangeText={text => SearchFilterFunction(text)}
                   style={{
-                    height: 38,
                     width: width * 2.8 / 4,
                     color: "white",
                     fontSize: 16,
                     borderRadius: 10,
                   }}
                 />
-                <TouchableOpacity onPress={() => { setIsSearchAllow(false); SearchFilterFunction(''); }} >
-                  <Icon
-                    name="cancel"
-                    size={25}
-                    color="white"
-                  />
-                </TouchableOpacity>
-              </View>
-              :
-              <TouchableOpacity onPress={() => setIsSearchAllow(true)}>
                 <Icon
-                  name="search"
+                  name="cancel"
                   size={25}
                   color="white"
+                  onPress={() => { setIsSearchAllow(false); SearchFilterFunction(''); }}
                 />
-              </TouchableOpacity>
+              </View>
+              :
+              <Icon
+                name="search"
+                size={25}
+                color="white"
+                onPress={() => setIsSearchAllow(true)}
+              />
+
           }
         </View>
       ),
@@ -163,17 +156,18 @@ function ShopItemScreen(props) {
       textContent={"Loading..."}
       textStyle={styles.spinnerTextStyle}
     />)
-  else
+  else {
     return (
       <SafeAreaView style={styles.container}>
         <FlatList
-          data={filteredItemDetails}
+          data={search == '' ? itemDetails : filteredItemDetails}
           renderItem={renderView}
           keyExtractor={item => item.shop_item_id}
           initialNumToRender={10}
         />
       </SafeAreaView >
     );
+  }
 }
 
 export default ShopItemScreen;
