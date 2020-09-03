@@ -1,5 +1,5 @@
 import React, { useEffect} from 'react';
-import { View, ScrollView, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { View, ScrollView, StyleSheet, TouchableOpacity, Text, Alert} from 'react-native';
 import ShopDetailsCard from '../../components/ShopDetails/ShopDetailsCard'
 import { useSelector, useDispatch } from 'react-redux'
 import {
@@ -12,6 +12,7 @@ import AsyncStorage from "@react-native-community/async-storage";
 import Geocoder from "react-native-geocoding";
 import Geolocation from "@react-native-community/geolocation";
 import { mapKey } from '../../app.json'
+import RetryModel from '../../components/common/RetryModel'
 import { useTheme } from '@react-navigation/native';
 import {
   titleStyle,
@@ -20,13 +21,17 @@ import {
   cardBodyStyle
 } from '../../components/common/color'
 
+
 const ShopListScreen = (props) => {
-  
   const { colors } = useTheme();
   const data = useSelector(state => state.reduxStateData)
   const dispatch = useDispatch();
   const [isLoader, setLoader] = React.useState(false)
-  useEffect(() => {
+  const [isRetry, setRetry] = React.useState(false)
+  const [modalVisible, setModalVisible] = React.useState(true);
+
+  const useEffectFunCall =() =>{
+    setRetry(false)
     fetchLocation();
     if (data.searchLatitude !== 0)
       dispatch({
@@ -37,6 +42,26 @@ const ShopListScreen = (props) => {
         }
       })
     dispatch({ type: REQUEST_FETCH_CART })
+  }
+
+  const retryFun =(title, msg)=>{
+    Alert.alert(
+      title,
+      msg,
+      [
+        {
+
+        },
+        { 
+          text: "Retry", 
+          onPress: () => useEffectFunCall() 
+        }
+      ],
+      { cancelable: false }
+    );
+  }
+  useEffect(() => {
+    useEffectFunCall()
   }, [data.searchLatitude]);
 
 
@@ -91,8 +116,10 @@ const ShopListScreen = (props) => {
     Geocoder.init(mapKey)
     Geolocation.getCurrentPosition(
       (position) => {
+        console.log("Printing gelocation fetchs 1 "+position)
         Geocoder.from(position.coords.latitude, position.coords.longitude)
           .then((json) => {
+            console.log("Printing gelocation fetchs 2   "+json)
             let city = ""
             let pincode = ""
             const addressDetails = json.results[0]
@@ -116,14 +143,22 @@ const ShopListScreen = (props) => {
             }
             saveTokenToLocal(CurrentLocation)
           })
-          .catch((error) => console.warn(error));
+          .catch((error) => {
+            console.warn(error)
+            // retryFun("Click on retry","")
+            setLoader(false)
+            setRetry(true)
+          });
       },
       (error) => {
-        alert(error);
+        console.warn(error)
+        // retryFun("Click on retry","")
+        setLoader(false)
+        setRetry(true)
       }, {
       enableHighAccuracy: false,
-      timeout: 200000,
-      maximumAge: 5000
+      timeout: 3000,
+      maximumAge: 0
     },
     );
   }
@@ -134,6 +169,16 @@ const ShopListScreen = (props) => {
       textContent={'Loading...'}
       textStyle={styles.spinnerTextStyle}
     />)
+    else if (isRetry){
+      return(
+        <RetryModel 
+          retryModelVisible={modalVisible}
+          msg="Please Click on Retry "
+          retryFunCall={useEffectFunCall}
+        />
+      )
+ 
+    }
   else
     return (
       <View style={styles.container}>

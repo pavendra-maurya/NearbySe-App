@@ -8,7 +8,9 @@ import {
   StyleSheet,
   StatusBar,
   Alert,
-  BackHandler
+  BackHandler,
+  Linking,
+Dimensions
 } from "react-native";
 import * as Animatable from "react-native-animatable";
 import LinearGradient from "react-native-linear-gradient";
@@ -25,9 +27,11 @@ import {
   RESET_OTP_VALIDATION,
 } from "../../redux/actions/actions";
 import { useSelector, useDispatch } from "react-redux";
+import {privacyPolicyUrl} from '../../app.json'
 
 const SignInScreen = ({ navigation }) => {
   // Get Redux state and dispatch
+  const  windowHeight = Dimensions.get('window').height;
   const stateData = useSelector((state) => state).loginOtpReducer;
   const dispatch = useDispatch();
 
@@ -203,15 +207,21 @@ const SignInScreen = ({ navigation }) => {
                     <Text style={[styles.textSign, { color: "#fff" }]}>
                       Sign In
                 </Text>
+
                   </LinearGradient>
                 </TouchableOpacity>
+                <View style={{marginTop: windowHeight*0.18 }}>
+                  <TouchableOpacity onPress={() => { Linking.openURL(privacyPolicyUrl) }}>
+                    <Text style={{fontSize:14, textDecorationLine:"underline"}}>Privcy Policy</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             )
         }
 
         {
           stateData.isOtpRequestFailed
-            ? Alert.alert("Wrong Input!", stateData.loginErrorMsg[0], [
+            ? Alert.alert("Retry", stateData.loginErrorMsg, [
               { text: "Ok", onPress: () => resetLoginReduxState() },
             ])
             : null
@@ -219,7 +229,7 @@ const SignInScreen = ({ navigation }) => {
 
         {
           stateData.isOtpValidationFailed
-            ? Alert.alert("Wrong Input!", stateData.otpErrorMsg[0], [
+            ? Alert.alert("Retry", stateData.otpErrorMsg, [
               { text: "Ok", onPress: () => resetOtpValidationReduxState() },
             ])
             : null

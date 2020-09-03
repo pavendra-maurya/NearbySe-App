@@ -1,10 +1,10 @@
 const fs = require('fs');
-const generatedDir = 'D:\\Project\\App\\android\\app\\build\\generated';
-const intermediatesDir = 'D:\\Project\\App\\android\\app\\build\\intermediates';
+const generatedDir = 'D:\\Project\\Nearbyse\\android\\app\\build\\generated';
+const intermediatesDir = 'D:\\Project\\Nearbyse\\android\\app\\build\\intermediates';
 
-const output = 'D:\\Project\\App\\android\\app\\build\\outputs';
+const output = 'D:\\Project\\Nearbyse\\android\\app\\build\\outputs';
 
-const tmp = 'D:\\Project\\App\\android\\app\\build\\tmp';
+const tmp = 'D:\\Project\\Nearbyse\\android\\app\\build\\tmp';
 
 try {
     fs.rmdirSync(generatedDir, { recursive: true });
