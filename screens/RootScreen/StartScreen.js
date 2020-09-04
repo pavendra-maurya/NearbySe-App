@@ -162,11 +162,11 @@ const StartScreen = () => {
         console.log("Fecting user  token id ")
         let userDetails = await AsyncStorage.getItem("userDetails");
         userDetails = JSON.parse(userDetails)
-        // userToken = userDetails.userToken;
-        // newUser = userDetails.newUser;
-        // newUser = (newUser == 'true')
+         userToken = userDetails.userToken;
+         newUser = userDetails.newUser;
+        newUser = (newUser == 'true')
         // Delete this hard coded value
-         userToken = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4OTM5MzI1ODEwIiwic2NvcGVzIjoiUk9MRV9TRUxMRVIsUk9MRV9VU0VSIiwiaWF0IjoxNTkxNDMzODk0LCJleHAiOjE2MjI1Mzc4OTR9.HRg0XpKwSmRxN3c4bPZ1ckLL7vELAU52mbWhu77xhKE";
+         //userToken = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4OTM5MzI1ODEwIiwic2NvcGVzIjoiUk9MRV9TRUxMRVIsUk9MRV9VU0VSIiwiaWF0IjoxNTkxNDMzODk0LCJleHAiOjE2MjI1Mzc4OTR9.HRg0XpKwSmRxN3c4bPZ1ckLL7vELAU52mbWhu77xhKE";
         reduxDispatch({ type: REQUEST_SET_TOKEN, data: userToken })
 
         const SearchLocation = await AsyncStorage.getItem('defaultSearchLocation');

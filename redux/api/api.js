@@ -1,138 +1,76 @@
-const axios = require('axios');
-//import { useNetInfo } from "@react-native-community/netinfo";
-import { Alert } from 'react-native'
-
+const Timeout = require('await-timeout')
+const timeoutTimeMili = 15000
 
 export const loginPostData = async (url, inputdata) => {
-  try {
-    const settings = {
-      method: 'POST',
-      body: JSON.stringify(inputdata),
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      }
-    };
-    const response = await fetch(url, settings);
-    const data = await response.json();
-    return data;
-  } catch (e) {
-    console.log(e.message);
-    if ("Network request failed" === e.message)
-      return {
-        errorCode: 4,
-        errorMsg: "newtworkFailure"
-      }
-    return {
-      errorCode: 5,
-      errorMsg: "Api error"
+  const settings = {
+    method: 'POST',
+    body: JSON.stringify(inputdata),
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
     }
-  }
+  };
+  return processingFetchRequest(url, settings)
 };
 
 export const postData = async (url, payload, token) => {
-  try {
-    const settings = {
-      method: 'POST',
-      body: JSON.stringify(payload),
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: token,
-      }
-    };
-
-    const response = await fetch(url, settings);
-    const data = await response.json();
-    return data;
-
-  } catch (e) {
-    console.log(e.message);
-    if ("Network request failed" === e.message)
-      return {
-        errorCode: 4,
-        errorMsg: "newtworkFailure"
-      }
-    return {
-      errorCode: 5,
-      errorMsg: "Api error"
+  const settings = {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: token,
     }
-  }
+  };
+  return processingFetchRequest(url, settings)
 };
 
 export const putData = async (url, inputdata, token) => {
-
-  try {
-    const settings = {
-      method: 'PUT',
-      body: JSON.stringify(inputdata),
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: token,
-      }
-    };
-    const response = await fetch(url, settings);
-    const data = await response.json();
-    return data;
-  } catch (e) {
-    console.log(e.message)
-    if ("Network request failed" === e.message)
-      return {
-        errorCode: 4,
-        errorMsg: "newtworkFailure"
-      }
-    return {
-      errorCode: 5,
-      errorMsg: "Api error"
+  const settings = {
+    method: 'PUT',
+    body: JSON.stringify(inputdata),
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: token,
     }
-  }
+  };
+  return processingFetchRequest(url, settings)
 };
 
 export const getData = async (url, token) => {
-  try {
-    const settings = {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: token,
-      }
-    };
-    const response = await fetch(url, settings);
-    const data = await response.json();
-    return data;
-
-  } catch (e) {
-    console.log(e.message)
-    if ("Network request failed" === e.message)
-      return {
-        errorCode: 4,
-        errorMsg: "newtworkFailure"
-      }
-    return {
-      errorCode: 5,
-      errorMsg: "Api error"
+  const settings = {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: token,
     }
-  }
+  };
+  return processingFetchRequest(url, settings)
 };
 
 
 export const deleteData = async (url, token) => {
+  const settings = {
+    method: 'DELETE',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: token,
+    }
+  };
+  return processingFetchRequest(url, settings)
+};
+
+const processingFetchRequest = async (url, settings) => {
+  const timer = new Timeout();
   try {
-    const settings = {
-      method: 'DELETE',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        Authorization: token,
-      }
-    };
-    const response = await fetch(url, settings);
+    const response = await Promise.race([fetch(url, settings), timer.set(timeoutTimeMili, 'Timeout!')]);
     const data = await response.json();
     return data;
   } catch (e) {
-    console.log(e.message)
     if ("Network request failed" === e.message)
       return {
         errorCode: 4,
@@ -143,4 +81,7 @@ export const deleteData = async (url, token) => {
       errorMsg: "Api error"
     }
   }
-};
+  finally {
+    timer.clear();
+  }
+}

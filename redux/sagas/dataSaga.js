@@ -88,7 +88,6 @@ function* Get(url, loaderAction, failedAction, successAction) {
 }
 
 function* Post(url, payload, loaderAction, failedAction, successAction) {
-
   const token = yield select(getToken);
   try {
     yield put({ type: loaderAction });
@@ -100,7 +99,6 @@ function* Post(url, payload, loaderAction, failedAction, successAction) {
       yield put({ type: failedAction, data })
     }
     else {
-
       yield put({ type: successAction, data });
     }
   } catch (e) {
@@ -193,7 +191,6 @@ function* getUserProfile(action) {
 export function* watchGetUserProfileRequest() {
   yield takeLatest(REQUEST_FETCH_PROFILE, getUserProfile);
 }
-
 
 function* getUserAddressAdd(action) {
   yield call(Post, hostname + userAddAddressUrl, action.payload, POST_REQUEST_LOADER, POST_REQUEST_FAILED, REQUEST_ADD_USER_ADDRESS_SUCCESS)
