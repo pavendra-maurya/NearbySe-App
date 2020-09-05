@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, ImageBackground } from "react-native";
+import { View, StyleSheet, ImageBackground ,Share } from "react-native";
 import {
   useTheme,
   Avatar,
@@ -17,8 +17,25 @@ import { AuthContext } from "../../components/context";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 export function DrawerContent(props) {
   const paperTheme = useTheme();
-
   const { signOut, toggleTheme } = React.useContext(AuthContext);
+  const onShareRefer = async () => {
+    try {
+      const result = await Share.share({
+        message:"The neighbourhood shops provide free delivery with quick turnaround times based on existing relationship between the customers in the neighbourhood. \n Download it from the link. https://play.google.com/store/apps/details?id=com.nearbyse",
+      });
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  }
   return (
     <View style={{ flex: 1 }}>
       <DrawerContentScrollView {...props}>
@@ -88,9 +105,7 @@ export function DrawerContent(props) {
                 <FriendIcon name="user-friends" color={color} size={size} />
               )}
               label="Refer"
-              onPress={() => {
-                props.navigation.navigate("ReferFriend");
-              }}
+              onPress={onShareRefer}
             />
           </Drawer.Section>
 

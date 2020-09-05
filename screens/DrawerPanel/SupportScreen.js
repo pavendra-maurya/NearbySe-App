@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { StyleSheet, View, Text, Image, TouchableOpacity, TextInput } from "react-native";
+import { StyleSheet, View, Text, Image, TouchableOpacity, TextInput,Linking ,Button} from "react-native";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import { ScrollView } from "react-native-gesture-handler";
 
@@ -9,9 +9,14 @@ function ContactUs(props) {
     <View style={[styles.container, props.style]}>
       <ScrollView>
         <View style={[styles.feedbackcard]}>
-          <View>
-            <Text style={styles.titleStyle}>Drop your comments here</Text>
-            <TextInput
+          <View style={{ height: 200,alignContent:"center", alignItems:"center", padding: 10}}>
+            <Text style={{ marginTop:60, fontSize:16}}>
+              Please send feedback
+              </Text>
+              <View style={{ marginTop:20}}>
+              <Button style={{ marginTop:20, borderRadius:10,fontSize:18}} onPress={() => Linking.openURL('mailto:nearbyse@gmail.com') } title="nearbyse@gmail.com" />
+      </View>
+            {/* <TextInput
               style={{
                 height: 200,
                 borderColor: 'gray',
@@ -22,15 +27,15 @@ function ContactUs(props) {
               multiline={true}
               placeholder="Enter your feedback here , we would love to hear from you"
             >
-            </TextInput>
+            </TextInput> */}
           </View>
         </View>
-        <View style={{alignSelf:"center",marginTop:20,marginBottom:20}}>
+        {/* <View style={{alignSelf:"center",marginTop:20,marginBottom:20}}>
             <PrimaryButton
               name="Send Feedback"
               style={styles.button}
             ></PrimaryButton>
-          </View>
+          </View> */}
         </ScrollView>
 
     </View>
