@@ -31,10 +31,7 @@ const App = (props) => {
     })
     setTimeout(function(){ props.setModalVisible(false) }, 1500);
   }
-
-
   return (
-
     <View style={styles.centeredView}>
       <Spinner
         visible={data.isRequestPutLoader}

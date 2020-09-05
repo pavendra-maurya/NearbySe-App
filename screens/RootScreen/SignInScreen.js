@@ -221,7 +221,7 @@ const SignInScreen = ({ navigation }) => {
 
         {
           stateData.isOtpRequestFailed
-            ? Alert.alert("Retry", stateData.loginErrorMsg, [
+            ? Alert.alert("Retry", typeof(stateData.loginErrorMsg)==="string"?stateData.loginErrorMsg:stateData.loginErrorMsg[0], [
               { text: "Ok", onPress: () => resetLoginReduxState() },
             ])
             : null
@@ -229,7 +229,7 @@ const SignInScreen = ({ navigation }) => {
 
         {
           stateData.isOtpValidationFailed
-            ? Alert.alert("Retry", stateData.otpErrorMsg, [
+            ? Alert.alert("Retry", typeof(stateData.otpErrorMsg)==="string"?stateData.otpErrorMsg:stateData.otpErrorMsg[0], [
               { text: "Ok", onPress: () => resetOtpValidationReduxState() },
             ])
             : null

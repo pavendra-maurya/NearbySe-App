@@ -44,7 +44,7 @@ const RootStackNavigatorScreen = (props) => {
     localNotificationService.configure(onOpenNotification)
 
     function onRegister(token) {
-      console.log("Register new Token: ", token)
+      //console.log("Register new Token: ", token)
       updateToken(token)
     }
 

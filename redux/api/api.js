@@ -10,7 +10,9 @@ export const loginPostData = async (url, inputdata) => {
       'Content-Type': 'application/json',
     }
   };
-  return processingFetchRequest(url, settings)
+  const outputData= await processingFetchRequest(url, settings)
+  console.log("Request is completed "+url)
+  return outputData
 };
 
 export const postData = async (url, payload, token) => {
@@ -23,7 +25,9 @@ export const postData = async (url, payload, token) => {
       Authorization: token,
     }
   };
-  return processingFetchRequest(url, settings)
+  const outputData= await processingFetchRequest(url, settings)
+  console.log("Request is completed "+url)
+  return outputData
 };
 
 export const putData = async (url, inputdata, token) => {
@@ -36,7 +40,9 @@ export const putData = async (url, inputdata, token) => {
       Authorization: token,
     }
   };
-  return processingFetchRequest(url, settings)
+  const outputData=await processingFetchRequest(url, settings)
+  console.log("Request is completed "+url)
+  return outputData
 };
 
 export const getData = async (url, token) => {
@@ -48,7 +54,10 @@ export const getData = async (url, token) => {
       Authorization: token,
     }
   };
-  return processingFetchRequest(url, settings)
+  const outputData=await processingFetchRequest(url, settings)
+  console.log("Request is completed "+url)
+  return outputData
+  
 };
 
 export const deleteData = async (url, token) => {
@@ -60,10 +69,13 @@ export const deleteData = async (url, token) => {
       Authorization: token,
     }
   };
-  return processingFetchRequest(url, settings)
+  const outputData=await processingFetchRequest(url, settings)
+  console.log("Request is completed "+url)
+  return outputData
 };
 
 const processingFetchRequest = async (url, settings) => {
+  console.log("Start api calling for "+url)
   const timer = new Timeout();
   try {
     const response = await Promise.race([fetch(url, settings), timer.set(apiTimeout, 'Timeout!')]);

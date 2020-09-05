@@ -6,7 +6,7 @@ import { useSelector, useDispatch } from 'react-redux'
 
 function UserAddressList(props) {
   const data = useSelector(state => state.reduxStateData)
-  const addressList = data.profileDetails.user_address_list
+  const addressList = data.profileDetails.user_address_list || []
 
 
   return (

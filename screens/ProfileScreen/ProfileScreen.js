@@ -38,8 +38,10 @@ function ProfileScreen(props) {
   if (profileDetails.user_email !== undefined && profileDetails.user_email !== null) {
     email = profileDetails.user_email
   }
-  return (
-    <View
+
+
+  if (data.isRequestLoader)
+    return <View
       style={[
         cardContainerStyle(colors),
         props.style,
@@ -51,51 +53,61 @@ function ProfileScreen(props) {
         textContent={'Loading...'}
         textStyle={styles.spinnerTextStyle}
       />
-      {
-        !data.isRequestLoader ?
-          <ScrollView>
-            <View style={[cardBodyStyle(colors), { margin: 10 }]}>
-              <View>
-                <TouchableOpacity onPress={() => { setModalVisible(true) }} >
-                  <Icon name="edit" size={25} style={{ margin: 20 }} />
-                </TouchableOpacity>
-                <UpdateUserProfile modalVisible={modalVisible} setModalVisible={setModalVisible} />
-              </View>
-              <View
-                style={[
-                  cardBodyContentStyle(colors),
-                  { alignSelf: "center" },
-                ]}
-              >
+    </View>
+  else
+    return (
+      <View
+        style={[
+          cardContainerStyle(colors),
+          props.style,
+          { borderWidth: 0, elevation: 0 },
+        ]}
+      >
+        {
+          !data.isRequestLoader ?
+            <ScrollView>
+              <View style={[cardBodyStyle(colors), { margin: 10 }]}>
+                <View>
+                  <TouchableOpacity onPress={() => { setModalVisible(true) }} >
+                    <Icon name="edit" size={25} style={{ margin: 20 }} />
+                  </TouchableOpacity>
+                  <UpdateUserProfile modalVisible={modalVisible} setModalVisible={setModalVisible} />
+                </View>
+                <View
+                  style={[
+                    cardBodyContentStyle(colors),
+                    { alignSelf: "center" },
+                  ]}
+                >
 
-                <Text style={titleStyle(colors)}>{name}</Text>
-                <Text style={titleStyle(colors)}>Mo- {profileDetails.user_phone}</Text>
-                <Text style={titleStyle(colors)}>{email}</Text>
+                  <Text style={titleStyle(colors)}>{name}</Text>
+                  <Text style={titleStyle(colors)}>Mo- {profileDetails.user_phone}</Text>
+                  <Text style={titleStyle(colors)}>{email}</Text>
+                </View>
+
+                <View>
+                  <Image
+                    source={imagesUrl}
+                    style={imageStyle(colors)}
+                  />
+                </View>
               </View>
 
-              <View>
-                <Image
-                  source={imagesUrl}
-                  style={imageStyle(colors)}
+              <View style={styles.button}>
+                <PrimaryButton
+                  name="Manage Your Address"
+                  screenCall="AddressListScreen"
+                  {...props}
                 />
               </View>
-            </View>
 
-            <View style={styles.button}>
-              <PrimaryButton
-                name="Manage Your Address"
-                screenCall="AddressListScreen"
-                {...props}
-              />
-            </View>
+            </ScrollView>
+            : null
 
-          </ScrollView>
-          : null
+        }
 
-      }
-
-    </View>
-  );
+      </View>
+    );
 }
 
 const styles = StyleSheet.create({
@@ -103,6 +115,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 15,
     marginBottom: 15,
+  },
+  spinnerTextStyle: {
+    color: '#FFF',
   },
 });
 

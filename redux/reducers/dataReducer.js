@@ -98,6 +98,8 @@ const DataReducer = (state = initialState, { type, data }) => {
             return {
                 ...state,
                 isRequestLoader: false,
+                isRequestPostLoader: false,
+                isRequestPutLoader: false,
                 networkFailure: true
             }
 
