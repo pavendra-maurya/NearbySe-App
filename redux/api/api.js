@@ -1,5 +1,5 @@
 const Timeout = require('await-timeout')
-const timeoutTimeMili = 15000
+import {apiTimeout} from '../../app.json'
 
 export const loginPostData = async (url, inputdata) => {
   const settings = {
@@ -51,7 +51,6 @@ export const getData = async (url, token) => {
   return processingFetchRequest(url, settings)
 };
 
-
 export const deleteData = async (url, token) => {
   const settings = {
     method: 'DELETE',
@@ -67,7 +66,7 @@ export const deleteData = async (url, token) => {
 const processingFetchRequest = async (url, settings) => {
   const timer = new Timeout();
   try {
-    const response = await Promise.race([fetch(url, settings), timer.set(timeoutTimeMili, 'Timeout!')]);
+    const response = await Promise.race([fetch(url, settings), timer.set(apiTimeout, 'Timeout!')]);
     const data = await response.json();
     return data;
   } catch (e) {
