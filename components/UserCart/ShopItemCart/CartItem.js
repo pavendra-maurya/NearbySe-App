@@ -48,8 +48,8 @@ function CardWithTwoButtons(props) {
       <View style={cardBodyStyle(colors)}>
         <View style={cardBodyContentStyle(colors)}>
           <Text style={titleStyle(colors)} >{itemData.item_name.trim()}</Text>
-          <Text style={subTitleStyle(colors)}>Quant: {itemData.item_quantity_unit.trim()}</Text>
-          <Text style={subTitleStyle(colors)}>Price : {itemData.item_price}</Text>
+          <Text style={subTitleStyle(colors)}>Per Unit: {itemData.item_quantity_unit.trim()}</Text>
+          <Text style={subTitleStyle(colors)}>Cost : {itemData.item_price}</Text>
         </View>
         <Image
           loadingIndicatorSource={ require('../../../assets/images/progress.png')}

@@ -25,7 +25,7 @@ function OrderItemScreen(props) {
     cart_item_list = orderData[0].cart_item_list
     const date = new Date(orderData[0].cart_checkout_date);
     checkoutDateTime = date.getDate() + "-" + months[date.getMonth()] + "-" + date.getFullYear()
-    totalItemCount = orderData[0].cart_item_list.filter(obj=>obj.is_item_available).map(obj => obj.item_count).reduce(function (a, b) { return a + b }, 0)
+    totalItemCount = orderData[0].cart_item_list.filter(obj=>obj.is_item_available).map(obj => obj.modified_quantity).reduce(function (a, b) { return a + b }, 0)
 
   }
   useEffect(() => {

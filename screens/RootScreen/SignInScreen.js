@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -10,8 +10,9 @@ import {
   Alert,
   BackHandler,
   Linking,
-Dimensions
+  Dimensions, Button
 } from "react-native";
+import CheckBox from '@react-native-community/checkbox';
 import * as Animatable from "react-native-animatable";
 import LinearGradient from "react-native-linear-gradient";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
@@ -27,11 +28,12 @@ import {
   RESET_OTP_VALIDATION,
 } from "../../redux/actions/actions";
 import { useSelector, useDispatch } from "react-redux";
-import {privacyPolicyUrl} from '../../app.json'
+import { privacyPolicyUrl } from '../../app.json'
 
 const SignInScreen = ({ navigation }) => {
   // Get Redux state and dispatch
-  const  windowHeight = Dimensions.get('window').height;
+  const [isSelected, setSelection] = useState(false);
+  const windowHeight = Dimensions.get('window').height;
   const stateData = useSelector((state) => state).loginOtpReducer;
   const dispatch = useDispatch();
 
@@ -112,6 +114,7 @@ const SignInScreen = ({ navigation }) => {
       BackHandler.removeEventListener("hardwareBackPress", backAction);
   }, [stateData.isOtpValidationSuccess]);
 
+  console.log(isSelected)
   return (
     <View style={[styles.container, { backgroundColor: colors.header }]}>
       <StatusBar backgroundColor={colors.header} barStyle="light-content" />
@@ -194,26 +197,41 @@ const SignInScreen = ({ navigation }) => {
             </View>
           ) : (
               <View style={styles.button}>
-                <TouchableOpacity
-                  style={styles.signIn}
-                  onPress={() => {
-                    sendOtpHandle(data.mobileNo);
-                  }}
-                >
-                  <LinearGradient
-                    colors={[colors.header, colors.header]}
-                    style={styles.signIn}
-                  >
-                    <Text style={[styles.textSign, { color: "#fff" }]}>
-                      Sign In
-                </Text>
-
-                  </LinearGradient>
-                </TouchableOpacity>
-                <View style={{marginTop: windowHeight*0.18 }}>
+                  <View style={{ marginTop: 1, flexDirection: "row", alignItems: "center" }}>
+                  <CheckBox
+                    value={isSelected}
+                    onValueChange={setSelection}
+                  />
                   <TouchableOpacity onPress={() => { Linking.openURL(privacyPolicyUrl) }}>
-                    <Text style={{fontSize:14, textDecorationLine:"underline"}}>Privcy Policy</Text>
+                    <Text style={{ fontSize: 14, textDecorationLine: "underline", marginLeft: 40 }}>Privcy & Policy</Text>
                   </TouchableOpacity>
+                </View>
+                <View style={{marginTop:30}}>
+                {
+                  isSelected ?
+                    <TouchableOpacity
+                    style={styles.signIn}
+                      onPress={() => {
+                        sendOtpHandle(data.mobileNo);
+                      }}
+                    >
+                      <LinearGradient
+                        colors={[colors.header, colors.header]}
+                        style={styles.signIn}
+                      >
+                        <Text style={[styles.textSign, { color: "#fff" }]}>Sign In </Text>
+                      </LinearGradient>
+                    </TouchableOpacity>
+                    :
+                    <LinearGradient
+                        colors={[colors.header, colors.header]}
+                        style={[styles.signIn,{opacity:0.6}]}
+                     >
+                    <Text style={[styles.textSign, { color: "#fff" }]}>Select privacy & Policy </Text>
+                  </LinearGradient>
+
+                    
+                                 }
                 </View>
               </View>
             )
@@ -221,7 +239,7 @@ const SignInScreen = ({ navigation }) => {
 
         {
           stateData.isOtpRequestFailed
-            ? Alert.alert("Retry", typeof(stateData.loginErrorMsg)==="string"?stateData.loginErrorMsg:stateData.loginErrorMsg[0], [
+            ? Alert.alert("Retry", typeof (stateData.loginErrorMsg) === "string" ? stateData.loginErrorMsg : stateData.loginErrorMsg[0], [
               { text: "Ok", onPress: () => resetLoginReduxState() },
             ])
             : null
@@ -229,7 +247,7 @@ const SignInScreen = ({ navigation }) => {
 
         {
           stateData.isOtpValidationFailed
-            ? Alert.alert("Retry", typeof(stateData.otpErrorMsg)==="string"?stateData.otpErrorMsg:stateData.otpErrorMsg[0], [
+            ? Alert.alert("Retry", typeof (stateData.otpErrorMsg) === "string" ? stateData.otpErrorMsg : stateData.otpErrorMsg[0], [
               { text: "Ok", onPress: () => resetOtpValidationReduxState() },
             ])
             : null
@@ -298,8 +316,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   button: {
-    alignItems: "center",
-    marginTop: 50,
+    marginTop: 30,
   },
   signIn: {
     width: "100%",

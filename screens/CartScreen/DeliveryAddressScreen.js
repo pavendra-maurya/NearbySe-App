@@ -41,7 +41,7 @@ function DeliveryAddressScreen(props) {
     }
     else {
       const cartDataDetails = data.cartDetails.filter(obj => obj.shop_id === shopId)[0]
-      const payloadData = generateOrderDetails(cartDataDetails, shopDetails[0], data.profileDetails, getAddressById())
+      const payloadData = generateOrderDetails(addExatraDataInCart(cartDataDetails), shopDetails[0], data.profileDetails, getAddressById())
       dispatch({
         type: REQUEST_ORDER_CHECKOUT,
         payload: payloadData
@@ -107,6 +107,18 @@ const styles = StyleSheet.create({
   },
 });
 
+const addExatraDataInCart = (data) =>{
+  const cart_item_list = data.cart_item_list
+  const changedCart_item_list = cart_item_list.map(obj=>{
+    obj["modified_price"]=obj.item_price;
+    obj["modified_quantity"]=obj.item_count;
+    obj["modified_quantity_status"]=false;
+    obj["modifed_price_status"]=false;
+    return obj
+  })
+  data["cart_item_list"]=changedCart_item_list
+  return data
+}
 
 const generateOrderDetails = (shopCartDetails, shopDetails, userDetails, addressDetails) => {
   return {
@@ -124,7 +136,9 @@ const generateOrderDetails = (shopCartDetails, shopDetails, userDetails, address
     address_lat: addressDetails.latitude,
     address_lng: addressDetails.longitude,
     user_phone: userDetails.user_phone,
-    user_name:userDetails.user_name
+    user_name:userDetails.user_name,
+    order_modification_status:false
+
   }
 }
 

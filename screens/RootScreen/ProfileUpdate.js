@@ -78,8 +78,6 @@ const ProfileUpdate = (props) => {
                     </View>
                     <View style={[cardBodyStyle(colors), { margin: 20 }]}>
                         <PrimaryButton name="Save" funCall={updateProfileDetails} />
-                        <Text>       </Text>
-                        <PrimaryButton name="Cancel" funCall={() => { }} />
                     </View>
                 </View>
             </View>
