@@ -132,7 +132,7 @@ android {
         applicationId "com.nearbyse"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 30000
+        versionCode 40000
         versionName "1.0.0"
 		multiDexEnabled true
     }
